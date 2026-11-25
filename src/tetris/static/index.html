@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>NEON STACK — Tetris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/arcade.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar"><a class="brand" href="#/" aria-label="Neon Stack home"><span class="brand-mark">▦</span><span>NEON<span class="brand-light">STACK</span></span></a><div class="top-meta"><span class="live-dot"></span> ARCADE SYSTEM <span class="version">v1.0</span></div></header>
+  <main id="app">
+    <section class="view welcome-view" data-view="home">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> CLASSIC ARCADE, REWIRED</div><h1>STACK<br><span>THE</span> FUTURE<span class="title-dot">.</span></h1><p>떨어지는 조각을 쌓고, 한계를 지우세요.<br>다음 한 수는 당신의 것입니다.</p><div class="hero-actions"><button class="button button-primary" data-action="start">게임 시작 <span>↗</span></button><button class="button button-quiet" data-action="show-scores">명예의 전당 <span>↗</span></button></div><div class="key-hint"><kbd>←</kbd><kbd>→</kbd> 이동 <i>·</i> <kbd>↑</kbd> 회전 <i>·</i> <kbd>SPACE</kbd> 드롭</div></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-piece piece-cyan"><i></i><i></i><i></i><i></i></div><div class="floating-piece piece-purple"><i></i><i></i><i></i><i></i></div><div class="floating-piece piece-orange"><i></i><i></i><i></i><i></i></div><div class="art-caption">01 — INFINITE POSSIBILITIES</div><div class="art-score"><span>BEST RUN</span><strong>∞</strong></div></div>
+    </section>
+    <section class="view game-view hidden" data-view="play">
+      <div class="game-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> LIVE SESSION</div><h2>PLAY <span>MODE</span></h2></div><button class="icon-button" data-action="pause" aria-label="일시정지">Ⅱ</button></div>
+      <div class="game-layout"><aside class="side-panel left-panel"><div class="panel-label">HOLD <span>⟳</span></div><canvas id="hold-canvas" width="144" height="112"></canvas><div class="hold-note">C 또는 SHIFT</div><div class="tip-card"><span class="tip-icon">✦</span><div><b>STACK SMART</b><small>평평한 표면을 유지하면<br>더 오래 살아남을 수 있어요.</small></div></div></aside>
+        <div class="board-wrap"><div class="board-frame"><canvas id="game-canvas" width="300" height="600" aria-label="테트리스 게임 보드"></canvas><div id="pause-overlay" class="pause-overlay hidden"><b>PAUSED</b><span>P를 눌러 계속</span></div></div><div class="board-footer"><span><i class="live-dot"></i> SYSTEM ONLINE</span><span>10 × 20 GRID</span></div></div>
+        <aside class="side-panel right-panel"><div class="panel-label">UP NEXT <span>01—03</span></div><canvas id="next-canvas" width="144" height="246"></canvas><div class="stats-card"><div class="stat-row"><span>SCORE</span><strong id="score-value">000000</strong></div><div class="stat-row"><span>LEVEL</span><strong id="level-value">01</strong></div><div class="stat-row"><span>LINES</span><strong id="lines-value">00</strong></div></div><button class="restart-link" data-action="restart">↻ <span>게임 다시 시작</span></button></aside>
+      </div>
+      <div class="touch-controls"><button data-control="left">←</button><button data-control="rotate-left">↶</button><button data-control="down">↓</button><button data-control="rotate-right">↷</button><button data-control="right">→</button><button data-control="drop">DROP</button><button data-control="hold">HOLD</button></div>
+    </section>
+    <section class="view scores-view hidden" data-view="scores"><div class="scores-heading"><div class="eyebrow"><span class="eyebrow-line"></span> HALL OF FAME</div><h2>TOP <span>PLAYERS</span></h2><p>이름을 남길 차례입니다.</p></div><div class="scores-card"><div class="scores-columns"><span>RANK</span><span>PLAYER</span><span>SCORE</span></div><ol id="score-list" class="score-list"></ol><form id="score-form" class="score-form hidden"><label for="player-name">YOUR NAME</label><div><input id="player-name" maxlength="12" placeholder="최대 12자" autocomplete="off"><button class="button button-primary" type="submit">기록 저장 <span>↗</span></button></div></form></div><button class="button button-quiet back-button" data-action="home">← 처음으로</button></section>
+  </main>
+  <footer class="site-footer"><span>© 2026 NEON STACK ARCADE</span><span>BUILT FOR THE NEXT MOVE <b>✦</b></span></footer>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
